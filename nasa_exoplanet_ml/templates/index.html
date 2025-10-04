@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exoplanet Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Exoplanet Predictor</h1>
+    <form method="POST">
+        <label for="orbper">Orbital Period (days):</label>
+        <input type="number" step="any" id="orbper" name="orbper" required><br>
+
+        <label for="rade">Planet Radius (Earth radii):</label>
+        <input type="number" step="any" id="rade" name="rade" required><br>
+
+        <label for="bmasse">Planet Mass (Earth masses):</label>
+        <input type="number" step="any" id="bmasse" name="bmasse" required><br>
+
+        <label for="orbeccen">Orbital Eccentricity:</label>
+        <input type="number" step="any" id="orbeccen" name="orbeccen" required><br>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <h2>Prediction: {{ prediction }}</h2>
+    {% endif %}
+</body>
+</html>
